@@ -18,7 +18,7 @@
 #  include <time.h>
 # endif
 #endif
-#ifdef HAVE_SYS_SOCKET_H
+#if HAVE_SYS_SOCKET_H
 #include <sys/socket.h>
 #endif
 #if HAVE_STRING_H
@@ -26,7 +26,7 @@
 #else
 #include <strings.h>
 #endif
-#ifdef HAVE_NETINET_IN_H
+#if HAVE_NETINET_IN_H
 #include <netinet/in.h>
 #endif
 

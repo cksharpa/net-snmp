@@ -10,30 +10,30 @@
 #include <fcntl.h>
 #endif
 #include <signal.h>
-#ifdef HAVE_MACHINE_PARAM_H
+#if HAVE_MACHINE_PARAM_H
 #include <machine/param.h>
 #endif
 #if HAVE_SYS_PARAM_H
 #include <sys/param.h>
 #endif
-#ifdef HAVE_SYS_VMMETER_H
+#if HAVE_SYS_VMMETER_H
 #if !(defined(bsdi2) || defined(netbsd1))
 #include <sys/vmmeter.h>
 #endif
 #endif
-#ifdef HAVE_SYS_CONF_H
+#if HAVE_SYS_CONF_H
 #include <sys/conf.h>
 #endif
-#ifdef HAVE_ASM_PAGE_H
+#if HAVE_ASM_PAGE_H
 #include <asm/page.h>
 #endif
-#ifdef HAVE_SYS_SWAP_H
+#if HAVE_SYS_SWAP_H
 #include <sys/swap.h>
 #endif
-#ifdef HAVE_SYS_FS_H
+#if HAVE_SYS_FS_H
 #include <sys/fs.h>
 #else
-#ifdef HAVE_UFS_FS_H
+#if HAVE_UFS_FS_H
 #include <ufs/fs.h>
 #else
 #ifdef HAVE_SYS_STAT_H
@@ -50,25 +50,25 @@
 #ifdef HAVE_UFS_UFS_INODE_H
 #include <ufs/ufs/inode.h>
 #endif
-#ifdef HAVE_UFS_FFS_FS_H
+#if HAVE_UFS_FFS_FS_H
 #include <ufs/ffs/fs.h>
 #endif
 #endif
 #endif
-#ifdef HAVE_MTAB_H
+#if HAVE_MTAB_H
 #include <mtab.h>
 #endif
 #include <errno.h>
-#ifdef HAVE_FSTAB_H
+#if HAVE_FSTAB_H
 #include <fstab.h>
 #endif
-#ifdef HAVE_SYS_STATFS_H
+#if HAVE_SYS_STATFS_H
 #include <sys/statfs.h>
 #endif
-#ifdef HAVE_SYS_STATVFS_H
+#if HAVE_SYS_STATVFS_H
 #include <sys/statvfs.h>
 #endif
-#ifdef HAVE_SYS_VFS_H
+#if HAVE_SYS_VFS_H
 #include <sys/vfs.h>
 #endif
 #if (!defined(HAVE_STATVFS)) && defined(HAVE_STATFS)
@@ -80,16 +80,16 @@
 #endif
 #define statvfs statfs
 #endif
-#ifdef HAVE_VM_VM_H
+#if HAVE_VM_VM_H
 #include <vm/vm.h>
 #endif
-#ifdef HAVE_VM_SWAP_PAGER_H
+#if HAVE_VM_SWAP_PAGER_H
 #include <vm/swap_pager.h>
 #endif
-#ifdef HAVE_SYS_FIXPOINT_H
+#if HAVE_SYS_FIXPOINT_H
 #include <sys/fixpoint.h>
 #endif
-#ifdef HAVE_SYS_LOADAVG_H
+#if HAVE_SYS_LOADAVG_H
 #include <sys/loadavg.h>
 #endif
 #if HAVE_MALLOC_H
@@ -120,7 +120,7 @@
 #endif
 #include <libperfstat.h>
 #endif
-#ifdef HAVE_SYS_SYSGET_H
+#if HAVE_SYS_SYSGET_H
 #include <sys/sysget.h>
 #endif
 
@@ -475,9 +475,10 @@ var_extensible_loadave(struct variable * vp,
             maxload[name[*length - 1] - 1]) {
             snprintf(errmsg, sizeof(errmsg),
                      "%d min Load Average too high (= %.2f)",
-                     name[*length - 1] == 1 ? 1 :
-                     name[*length - 1] == 2 ? 5 : 15,
-                     avenrun[name[*length - 1] - 1]);
+                    (name[*length - 1] ==
+                     1) ? 1 : ((name[*length - 1] == 2) ? 5 : 15),
+                    avenrun[name[*length - 1] - 1]);
+            errmsg[sizeof(errmsg) - 1] = '\0';
         } else {
             errmsg[0] = 0;
         }

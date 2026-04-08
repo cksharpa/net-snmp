@@ -17,7 +17,7 @@
 #include <net-snmp/net-snmp-features.h>
 
 #include <sys/types.h>
-#ifdef HAVE_IO_H
+#if HAVE_IO_H
 #include <io.h>
 #endif
 #ifdef HAVE_SPAWN_H
@@ -36,7 +36,7 @@
 #define _myBSD
 #endif
 #endif
-#ifdef HAVE_SYS_WAIT_H
+#if HAVE_SYS_WAIT_H
 # include <sys/wait.h>
 #endif
 #ifdef __alpha
@@ -75,14 +75,14 @@
 #include <strings.h>
 #endif
 #include <ctype.h>
-#ifdef HAVE_NETINET_IN_H
+#if HAVE_NETINET_IN_H
 #include <netinet/in.h>
 #endif
-#ifdef HAVE_BASETSD_H
+#if HAVE_BASETSD_H
 #include <basetsd.h>
 #define ssize_t SSIZE_T
 #endif
-#ifdef HAVE_RAISE
+#if HAVE_RAISE
 #define alarm raise
 #endif
 #ifdef HAVE_SYS_STAT_H
@@ -261,7 +261,7 @@ get_exec_output(struct extensible *ex)
     ex->result = -1;
     NETSNMP_LOGONCE((LOG_WARNING, "support for run_exec_command not available\n"));
 #else
-#ifdef HAVE_EXECV
+#if HAVE_EXECV
     char            cachefile[STRMAX];
     char            cache[NETSNMP_MAXCACHESIZE];
     int             cachebytes;

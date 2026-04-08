@@ -2,7 +2,7 @@
 #define _SNMPIPBASEDOMAIN_H_
 
 #include <net-snmp/types.h>
-#ifdef HAVE_NETINET_IN_H
+#if HAVE_NETINET_IN_H
 #include <netinet/in.h>
 #endif
 

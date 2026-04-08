@@ -25,10 +25,10 @@
 #if HAVE_STRING_H
 #include <string.h>
 #endif
-#ifdef HAVE_NETINET_IN_H
+#if HAVE_NETINET_IN_H
 #include <netinet/in.h>
 #endif
-#ifdef HAVE_NETDB_H
+#if HAVE_NETDB_H
 #ifdef cygwin
 #define getnetent cygwin_getnetent
 #define getnetbyaddr cygwin_getnetbyaddr

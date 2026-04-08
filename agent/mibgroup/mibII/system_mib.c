@@ -29,10 +29,10 @@
 #endif
 #include <sys/types.h>
 
-#ifdef HAVE_UTSNAME_H
+#if HAVE_UTSNAME_H
 #include <utsname.h>
 #else
-#ifdef HAVE_SYS_UTSNAME_H
+#if HAVE_SYS_UTSNAME_H
 #include <sys/utsname.h>
 #endif
 #endif
@@ -248,7 +248,7 @@ init_system_mib(void)
             utsName.machine);
     version_descr[ sizeof(version_descr)-1 ] = 0;
 #else
-#ifdef HAVE_EXECV
+#if HAVE_EXECV
     struct extensible extmp;
 
     /*

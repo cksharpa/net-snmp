@@ -20,7 +20,7 @@
 
 #include <net-snmp/net-snmp-config.h>
 
-#ifdef HAVE_STDLIB
+#if HAVE_STDLIB
 #include <stdlib.h>
 #endif
 #if TIME_WITH_SYS_TIME

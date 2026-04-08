@@ -161,7 +161,12 @@ AC_CHECK_MEMBERS([struct nlist.n_value,
 AC_CHECK_MEMBERS([struct sigaction.sa_sigaction],,,[
     AC_INCLUDES_DEFAULT()
     [
-#include <signal.h>
+#ifdef HAVE_SYS_PARAM_H
+#include <sys/param.h>
+#endif
+#ifdef HAVE_SYS_SIGNAL_H
+#include <sys/signal.h>
+#endif
     ]])
 
 #       struct sockaddr
